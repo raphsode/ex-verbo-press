@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raphael Carmilla Chloé</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Newsreader:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{--bg:#000;--ink:#fff;--soft:#9a9a9a;--accent:#b8b8b8;--on:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Newsreader,Georgia,"Times New Roman",serif;font-size:1.25rem;line-height:1.6;text-align:center}
+a{color:inherit}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem}
+.d{font-family:"Young Serif",Georgia,serif;font-weight:400}
+header{padding-top:1.5rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem}
+nav a{font-style:italic;text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--accent);border-bottom-color:var(--accent);outline:none}
+nav a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.title{position:relative;margin:0 calc(50% - 50vw);padding:5rem calc(50vw - 50%) 4rem;touch-action:pan-y}
+.title>*:not(canvas){position:relative;z-index:1}
+canvas#smoke{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+pre{display:inline-block;margin:0 0 3rem;text-align:left;font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:clamp(11px,3.6vw,16px);line-height:1.15;white-space:pre}
+pre .g{color:#8c9bff}
+h1{margin:0 0 1rem;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(2.8rem,12vw,6.5rem);line-height:1;letter-spacing:-.01em}
+.tag{font-style:italic;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.35;margin:0 auto 2rem;max-width:26ch}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font:inherit;font-size:1.05rem;font-style:italic;text-decoration:none;padding:.7rem 1.6rem;border:0;border-radius:0;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--accent);color:var(--on)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.mark{color:var(--soft);letter-spacing:.6em;margin:1rem 0 3rem}
+section{padding:0 0 4rem}
+h2{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 2rem}
+ul.toc{list-style:none;margin:0;padding:0;text-align:left}
+.toc li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;padding:1rem 0}
+.toc .t{font-family:"Young Serif",Georgia,serif;font-size:clamp(1.3rem,3.6vw,1.8rem);line-height:1.2}
+.toc .dots{flex:1 1 1rem;min-width:1rem;border-bottom:2px dotted var(--soft);transform:translateY(-.3em)}
+.toc .y{font-style:italic;color:var(--soft)}
+.toc p{flex:0 0 100%;margin:.25rem 0 0;padding-right:25%;color:var(--soft);font-size:1.1rem}
+.toc li:hover .t{color:var(--accent)}
+.about{font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.45;margin:0}
+label{display:block;margin-bottom:.5rem;color:var(--soft);font-style:italic}
+input{font:inherit;font-size:1rem;width:100%;max-width:20rem;margin:0 .5rem .75rem;padding:.65rem .9rem;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{padding:1rem 0 3rem;color:var(--soft);font-size:.95rem;font-style:italic}
+html{overflow-x:clip}
+nav ul{gap:.25rem 1.25rem}
+.toc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.toc a:hover,.toc a:focus-visible{color:var(--accent);border-bottom-color:var(--accent);outline:none}
+.toc a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.more,.contact{margin:1rem 0 0;color:var(--soft);font-style:italic}
+.more a,.contact a{color:inherit}
+.more a:hover,.contact a:hover{color:var(--ink)}
+section>.btn{margin-top:1rem}
+footer{padding:4rem 0 3rem;color:var(--soft);font-size:.95rem;font-style:italic}
+main section,.mark{position:relative;z-index:1}
+h1{font-size:clamp(2.4rem,10vw,5rem);text-wrap:balance}
+.title pre{font-size:min(14px,calc((100vw - 40px)/49));line-height:1.15;text-shadow:0 0 3px #000,0 0 6px #000,0 0 9px #000;font-weight:700}
+.title pre.art-m{font-size:min(14px,calc((100vw - 40px)/49));display:inline-block}
+.title pre.art-d{display:none}
+@media (min-width:760px){.title pre.art-m{display:none}.title pre.art-d{display:block;width:max-content;position:relative;left:50%;transform:translateX(-50%);font-size:min(12px,calc((100vw - 40px)/68))}}
+.title pre.art-m{font-size:min(14px,calc((100vw - 40px)/45));line-height:1}.title pre.art-d{line-height:1;font-size:min(6.8px,calc((100vw - 40px)/82))}
+.title pre.art-d,.title pre.art-m{color:transparent;text-shadow:none;
+background:linear-gradient(0deg,#d8552a 0%,#e8813a 28%,#f0b070 58%,#f6e2c4 100%);background-size:100% 160%;
+-webkit-background-clip:text;background-clip:text;
+filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 7px rgba(255,100,30,.32));
+animation:flame 3.4s ease-in-out infinite alternate}
+@keyframes flame{0%{background-position:0 0;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px rgba(255,100,30,.26))}
+35%{background-position:0 40%;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 9px rgba(255,120,40,.4))}
+60%{background-position:0 15%;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 7px rgba(255,90,25,.3))}
+100%{background-position:0 55%;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 10px rgba(255,130,50,.42))}}
+@media (prefers-reduced-motion:reduce){.title pre.art-d,.title pre.art-m{animation:none}}
+</style></head>
+<body><div class="wrap">
+
+<main>
+<div class="title">
+<canvas id="smoke" aria-hidden="true"></canvas>
+<pre class="art-d" role="img" aria-label="ASCII drawing of the Ex Verbo Press logo: a geometric sphinx lying in profile">
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣤⣤⣴⠶⠶⠿⠛⠛⠛⠛⠻⠷⢶⣤⣤⣄⣀⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠟⠉⠛⠛⠷⠶⣦⣤⣀⣀⠀⠀⢀⣀⣠⣤⣼⠿⠿⢿⣷
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠋⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠛⣿⠛⠋⠉⠀⠀⠀⠀⢸⣿⣇
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⢸⡏⣿⡄
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⢠⡆⠀⠀⢸⡇⠸⣧
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⡶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⣶⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⢸⡇⠀⠀⢸⡇⠀⢻⡆
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⢶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠶⠾⠇⠀⠀⢸⡇⠀⠈⣿⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⢶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⣸⡇⠀⠀⢸⣧
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠏⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡿⠛⢷⣤⡀⠀⠀⠀⠀⠀⠀⠀⣿⠀⣀⣠⣴⣶⣾⣛⣋⠁⠀⠀⠀⢿⡄
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠏⠀⠀⠀⠀⠀⠀⠘⠻⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⠃⠀⠀⠈⠛⢷⣤⡀⠀⠀⠀⠀⣿⠛⠋⠉⠀⢸⣯⣍⡙⠛⠻⠷⠶⣾⣷
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠻⢶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⠃⠀⠀⠀⠀⠀⠀⠈⠙⠷⣤⣀⠀⣿⠿⣦⣤⣀⢸⡇⠉⠛⠷⣦⣄⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⢷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠿⡿⠀⠀⠈⠙⠻⢷⣤⣀⠀⠀⠉⠛⠷⣦⣄⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠷⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠻⢶⣤⣄⡀⠀⠉⠛⠷⣦⣄⣀
+⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠷⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠷⣦⣄⣀⠀⠉⠛⠷⢦⣤⣀
+⠀⠀⠀⠀⠀⠀⠀⢠⡿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠻⢶⣤⣤⣤⣬⣿⣿⣶⠄
+⠀⠀⠀⠀⠀⠀⢠⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠻⢶⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠻⢶⣤⣄
+⠀⠀⠀⠀⠀⢠⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⢿⣿⡛⠛⠛⠛⠛⢛⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠛⠶⣦⣄⡀
+⠀⠀⠀⠀⠀⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠃⠀⠀⠀⠘⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛
+
+</pre>
+<pre class="art-m" role="img" aria-label="ASCII drawing of the Ex Verbo Press logo: a geometric sphinx lying in profile">
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠤⣶⣖⣒⠛⠋⠛⠒⣶⣤⣤⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠏⠀⠀⠀⠉⠙⢳⡞⠋⠉⠁⢸⣧
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠃⠀⠀⠀⠀⠀⠀⢸⡇⠀⢠⠀⢸⢸⡄
+⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠹⢥⡀⠀⠀⠀⠀⠀⠀⢸⡇⠠⠾⠀⢸⠀⢷
+⠀⠀⠀⠀⠀⠀⠀⢀⡞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⣷⢤⡀⠀⠀⠀⢸⡇⣀⣠⣤⡾⠀⠘⡇
+⠀⠀⠀⠀⠀⠀⢠⡞⠀⠀⠀⠈⠙⠦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⠉⠓⢦⣀⢸⣯⣉⢸⡿⢭⣙⠛⠛
+⠀⠀⠀⠀⠀⢠⠟⠀⠀⠀⠀⠀⠀⠀⠈⠙⠶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠃⠀⠀⠀⠀⠀⠉⠛⠃⠉⠙⠳⢤⣈⡙⠲⢤⣄⡀
+⠀⠀⠀⠀⢠⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠲⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠳⠦⣌⡙⠲⢦⣄⡀
+⠀⠀⠀⢠⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠳⢤⣀⣀⣀⣀⣀⣰⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠯⣍⡉
+⠀⠀⠠⠿⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠽⠿⠏⠉⠹⠧⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠭⠿⠦
+</pre>
+<h1>Raphael Carmilla Chloé</h1>
+<p class="tag">Fine Art through Written Word</p>
+</div>
+
+<section id="novels">
+<h2>Novels</h2>
+<ul class="toc">
+<li><span class="t"><a href="https://www.amazon.com/dp/B0BGQ4R6GR">EMØCEAN</a></span><span class="dots"></span><span class="y">a novella</span></li>
+<li><span class="t"><a href="https://www.amazon.com/dp/B09QFFP5BB">TØSKA</a></span><span class="dots"></span><span class="y">a Triptych</span></li>
+<li><span class="t"><a href="november.html">NØVEMBER</a></span><span class="dots"></span><span class="y">a novella</span></li>
+</ul>
+</section>
+<section id="identity">
+<h2>ΨΥΧΗ</h2>
+<ul class="toc">
+<li><span class="t"><a href="identity.html">Identity</a></span><span class="dots"></span><span class="y">2022</span></li>
+</ul>
+</section>
+<section id="stories">
+<h2>Works</h2>
+<ul class="toc">
+<li><span class="t"><a href="hikkikomortis.html">hikkikømørtis</a></span><span class="dots"></span><span class="y">2026</span></li>
+<li><span class="t"><a href="mona.html">MØNA</a></span><span class="dots"></span><span class="y">2024</span></li>
+<li><span class="t"><a href="vrsvla.html">Vrsvla</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="inner-basin.html">Inner Basin</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="o-memory.html">O Memory</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="fate.html">The Edge of the World</a></span><span class="dots"></span><span class="y">2026</span></li>
+</ul>
+</section>
+<section id="physicism">
+<h2>Physicism</h2>
+<ul class="toc">
+<li><span class="t"><a href="https://exverbopress.wordpress.com/physicism-or-sublimism/">Physicism [ under construction ] </a></span></li>
+</ul>
+</section>
+<section id="poems">
+<h2>Poems</h2>
+<ul class="toc">
+<li><span class="t"><a href="the-first-lie.html">the first lie</a></span><span class="dots"></span><span class="y">2025</span></li>
+<li><span class="t"><a href="little-yellow-light-pane.html">little yellow light pane</a></span><span class="dots"></span><span class="y">2025</span></li>
+<li><span class="t"><a href="vntitled.html">vntitled</a></span><span class="dots"></span><span class="y">2024</span></li>
+<li><span class="t"><a href="caricature-in-blue.html">Caricature in Blue</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="the-wind.html">The Wind</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="veins.html">VEINS</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="wood.html">Wood</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="leaves.html">Leaves</a></span><span class="dots"></span><span class="y">2022</span></li>
+</ul>
+</section>
+<section id="reviews">
+<h2>Book Reviews</h2>
+<ul class="toc">
+<li><span class="t"><a href="https://www.goodreads.com/book/show/119826277-em-cean">EMØCEAN: a novella</a></span><span class="dots"></span><span class="y">Goodreads</span></li>
+<li><span class="t"><a href="https://www.goodreads.com/book/show/60175146-t-ska">TØSKA: A Triptych</a></span><span class="dots"></span><span class="y">Goodreads</span></li>
+</ul>
+</section>
+<section id="translations">
+<h2>Translations</h2>
+<ul class="toc">
+<li><span class="t"><a href="odyssey-book-1.html">Odyssey I, Greek text and translation</a></span><span class="dots"></span><span class="y">2022</span></li>
+<li><span class="t"><a href="empedocles-purifications.html">Καθαρμοί, Empedocles</a></span><span class="dots"></span><span class="y">2026</span></li>
+</ul>
+</section>
+<section id="miscellaneous">
+<h2>Miscellaneous</h2>
+<ul class="toc">
+<li><span class="t"><a href="foibles.html">Foibles</a></span><span class="dots"></span><span class="y">2026</span></li>
+<li><span class="t"><a href="empedocles-primordial-sin.html">Σφαῖρος · Νεῖκος</a></span><span class="dots"></span><span class="y">2026</span></li>
+</ul>
+</section>
+<section id="contact">
+<h2>Contact</h2>
+<p class="about">Written by Raphael Carmilla Chloé.</p>
+<p class="contact"><a href="mailto:ex.verbo.press@protonmail.com">ex.verbo.press@protonmail.com</a><br>Instagram <a href="https://www.instagram.com/raphaels.fragments/">@raphaels.fragments</a></p>
+<a class="btn" href="https://exverbopress.wordpress.com">svbscribe</a>
+</section>
+</main>
+
+<footer>All Rights Reserved © Ex Verbo Press, LLC</footer>
+<script>
+(()=>{
+const host=document.querySelector('.title'),cv=document.getElementById('smoke'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TEXT="I was out of bed & gazing at the pale. The snow whose wisdom sunlight revered with the clemency to bid it adieu. I had not the same eloquence of white or stars, but there was something I did know, or at least was beginning to, I suspect, began in November. Should I call it November the meaning of my life, or should I call it November the day I was born? Was it worth to be caught in a name or be like the snow whose birth was as confusing as it was clear being both young & old? & it happened a million times over the globe & was common as the day, but I was unable to return to sleep. ";
+const CP=14,FS=15,LH=18,F1=FS+'px Newsreader, Georgia, serif',DIM='#5a5a5a',HOT='#ffffff';
+const BLEED=1000;let h0=0,H0=0,w,h,W,H,N,u,v,u0,v0,d,d0,p,dv,glyphs=[],cAcc='#b8b8b8',raf=0,lx=null,ly=0;
+const widths=new Map();let waves=[],clicks=[],tempo=.035,lastT=0;const BASE=.035,RL=230,RMAX=600;
+const IX=(i,j)=>i+(W+2)*j;
+function bnd(b,x){for(let i=1;i<=W;i++){x[IX(i,0)]=b==2?-x[IX(i,1)]:x[IX(i,1)];x[IX(i,H+1)]=b==2?-x[IX(i,H)]:x[IX(i,H)]}for(let j=1;j<=H;j++){x[IX(0,j)]=b==1?-x[IX(1,j)]:x[IX(1,j)];x[IX(W+1,j)]=b==1?-x[IX(W,j)]:x[IX(W,j)]}}
+function advect(b,o,s){for(let j=1;j<=H;j++)for(let i=1;i<=W;i++){const k=IX(i,j);let x=i-u[k],y=j-v[k];x=Math.max(.5,Math.min(W+.5,x));y=Math.max(.5,Math.min(H+.5,y));const i0=x|0,j0=y|0,a=x-i0,c=y-j0;o[k]=(1-a)*((1-c)*s[IX(i0,j0)]+c*s[IX(i0,j0+1)])+a*((1-c)*s[IX(i0+1,j0)]+c*s[IX(i0+1,j0+1)])}bnd(b,o)}
+function project(){for(let j=1;j<=H;j++)for(let i=1;i<=W;i++){const k=IX(i,j);dv[k]=-.5*(u[k+1]-u[k-1]+v[IX(i,j+1)]-v[IX(i,j-1)]);p[k]=0}bnd(0,dv);bnd(0,p);for(let n=0;n<12;n++){for(let j=1;j<=H;j++)for(let i=1;i<=W;i++){const k=IX(i,j);p[k]=(dv[k]+p[k-1]+p[k+1]+p[IX(i,j-1)]+p[IX(i,j+1)])/4}bnd(0,p)}for(let j=1;j<=H;j++)for(let i=1;i<=W;i++){const k=IX(i,j);u[k]-=.5*(p[k+1]-p[k-1]);v[k]-=.5*(p[IX(i,j+1)]-p[IX(i,j-1)])}bnd(1,u);bnd(2,v)}
+function splat(x,y,fx,fy,amt,r){for(let j=Math.max(1,Math.floor(y-r));j<=Math.min(H,Math.ceil(y+r));j++)for(let i=Math.max(1,Math.floor(x-r));i<=Math.min(W,Math.ceil(x+r));i++){const g=Math.max(0,1-Math.hypot(i-x,j-y)/r),k=IX(i,j);u[k]+=fx*g;v[k]+=fy*g;d[k]=Math.min(2.5,d[k]+amt*g*.3)}}
+function step(t,live){
+for(let q=0;q<4;q++){const a=.6+.4*Math.sin(t*.002+q*2.1);splat(W*(q+.5)/4,H0-1.5,Math.sin(t*.001+q)*.4,-1.7*a,1.1*a,3);splat(W*(q+.5)/4,H0+1.5,Math.sin(t*.0013+q*2)*.5,.7*a,.5*a,3)}
+for(let j=1;j<=H;j++){const g=j<H0?-.035:.016;for(let i=1;i<=W;i++){const k=IX(i,j);v[k]+=g*d[k]}}
+advect(1,u0,u);advect(2,v0,v);u.set(u0);v.set(v0);project();
+advect(0,d0,d);d.set(d0);
+for(let k=0;k<N;k++){d[k]*=.988;u[k]*=.99;v[k]*=.995}
+}
+function draw(t){
+ctx.clearRect(0,0,w,h);ctx.font=F1;let cur='';const ws=waves.map(o=>({x:o.x,y:o.y,R:o.R,a:Math.pow(1-o.R/RMAX,1.5)}));
+for(let n=0;n<glyphs.length;n+=3){const x=glyphs[n+1],y=glyphs[n+2],i=Math.min(W,Math.max(1,(x/CP|0)+1)),j=Math.min(H,Math.max(1,((y-FS*.6)/CP|0)+1)),k=IX(i,j);const fd=y<h0?1:Math.max(0,1-(y-h0)/BLEED);if(fd<.03)continue;let dn=d[k],ox=0,oy=0,fs=0;for(let q=0;q<ws.length;q++){const o=ws[q],dx=x-o.x,dy=y-o.y,m=Math.hypot(dx,dy)||1,dl=m-o.R;if(dl<14&&dl>-RL){const e=(dl>0?1-dl/14:1+dl/RL)*o.a,f=Math.sin(dl*.085)*e;fs+=f;ox+=dx/m*f*8;oy+=dy/m*f*8+f*4}}dn=Math.max(dn,Math.min(1.4,Math.abs(fs))*1.3);if(dn<.07)continue;
+const c=dn>.75?HOT:dn>.3?cAcc:DIM;if(c!==cur){ctx.fillStyle=c;cur=c}
+ctx.globalAlpha=Math.min(.9,.15+dn*.5)*(.85+.15*Math.sin(t*.012+n))*Math.pow(fd,2);
+ctx.fillText(glyphs[n],x+u[k]*CP*.5+Math.sin(y*.06+t*.004)*dn*3+ox,y+v[k]*CP*.9+oy)}
+ctx.globalAlpha=1}
+function build(){
+const r=host.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);w=r.width;h0=r.height;h=h0+BLEED;cv.style.height=h+'px';
+cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+W=Math.max(8,Math.ceil(w/CP));H=Math.max(8,Math.ceil(h/CP));N=(W+2)*(H+2);H0=Math.max(4,Math.floor(h0/CP));
+[u,v,u0,v0,d,d0,p,dv]=Array.from({length:8},()=>new Float32Array(N));
+ctx.font=F1;glyphs=[];waves=[];
+for(let row=0;row<Math.floor(h/LH);row++){let x=0,idx=(row*Math.round(TEXT.length*.618))%TEXT.length;const y=row*LH+FS;while(x<w){const ch=TEXT[idx++%TEXT.length];let cw=widths.get(ch);if(cw===undefined){cw=ctx.measureText(ch).width;widths.set(ch,cw)}if(ch!==' ')glyphs.push(ch,x,y);x+=cw}}
+for(let i=0;i<180;i++)step(i*16,false);draw(0)}
+function readColor(){cAcc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||cAcc}
+function frame(ts){raf=requestAnimationFrame(frame);const dt=lastT?Math.min(64,ts-lastT):16;lastT=ts;clicks=clicks.filter(c=>ts-c<2500);const n=clicks.length,target=n>1?Math.min(.3,BASE+.055*(n-1)):BASE;tempo+=(target-tempo)*(target>tempo?.08:.008);for(const o of waves)o.R+=tempo*dt;waves=waves.filter(o=>o.R<RMAX);step(ts,true);draw(ts)}
+function start(){if(!raf&&!reduce)raf=requestAnimationFrame(frame)}
+function stop(){cancelAnimationFrame(raf);raf=0;lastT=0}
+const main=document.querySelector('main');const pos=e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;return[px,py,px/r.width*W,py/r.height*H]};
+main.addEventListener('pointermove',e=>{if(reduce)return;const[px,py,x,y]=pos(e);if(lx!==null){const fx=Math.max(-3,Math.min(3,(x-lx)*1.2)),fy=Math.max(-3,Math.min(3,(y-ly)*1.2))-.6;splat(x,y,fx,fy,2,4);}lx=x;ly=y});
+main.addEventListener('pointerdown',e=>{if(reduce)return;const[px,py,x,y]=pos(e);waves.push({x:px,y:py,R:0});clicks.push(performance.now());lx=x;ly=y});
+main.addEventListener('pointerleave',()=>{lx=null});
+new IntersectionObserver(e=>e[0].isIntersecting?start():stop()).observe(cv);
+let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(build,150)});
+(document.fonts?document.fonts.load(F1):Promise.resolve()).catch(()=>{}).then(()=>{widths.clear();readColor();build()});
+})();
+</script>
+</div><script>
+(function(){function fit(){document.querySelectorAll('.title pre.art-d,.title pre.art-m').forEach(function(p){
+if(!p.offsetParent)return;var rows=p.textContent.split("\n"),cols=0;rows.forEach(function(r){cols=Math.max(cols,r.length)});
+var w=p.getBoundingClientRect().width;if(!w)return;p.style.lineHeight=(2*w/cols)+"px";});}
+window.addEventListener("load",fit);window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();})();
+</script>
+</body></html>

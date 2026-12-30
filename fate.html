@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Edge of the World</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #02030a; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #frame {
+    padding: 16px 20px;
+    border: 1px solid #343c66;
+    border-radius: 8px;
+    background:
+      radial-gradient(ellipse at 92% 6%, rgba(255,150,70,.28), rgba(255,150,70,0) 40%),
+      radial-gradient(ellipse at 6% 8%, rgba(110,90,220,.18), rgba(110,90,220,0) 38%),
+      radial-gradient(ellipse at 50% 45%, #0b1228 0%, #03040c 72%);
+    box-shadow: 0 0 60px rgba(90,110,230,.16), inset 0 0 90px rgba(0,0,0,.65);
+    max-width: 100vw; overflow: hidden;
+  }
+  #scene {
+    margin: 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: min(13px, calc((100vw - 64px) / 61));
+    line-height: 1.15; white-space: pre; color: #8aa0c8;
+  }
+  .st0 { color: #dfe6ff; } .st1 { color: #ffe3b8; } .st2 { color: #9fb6ff; }
+  .ss  { color: #ffffff; text-shadow: 0 0 6px #aac8ff; }
+  .au0 { color: #54f0a8; } .au1 { color: #3fc7c0; } .au2 { color: #8a6cf0; }
+  .mo  { color: #eceaff; text-shadow: 0 0 8px rgba(190,190,255,.7); } .moh { color: #5a5f9a; }
+  .sun { color: #ffd45e; text-shadow: 0 0 12px rgba(255,200,80,.9); }
+  .halo { color: #b8863a; } .beam { color: #c98a4a; }
+  .nl  { color: #2a3556; } .no { color: #18203a; }
+  .cl  { color: #ffd36b; text-shadow: 0 0 5px rgba(255,200,90,.9); }
+  .ice { color: #e8f6ff; } .nice { color: #3a4a74; }
+  .CL1 { color: #cfdcf0; } .CL2 { color: #fbfdff; text-shadow: 0 0 4px rgba(255,255,255,.5); } .ncl { color: #34406a; }
+  .atl { color: #78b4ff; text-shadow: 0 0 6px rgba(120,180,255,.7); } .atd { color: #2c3f78; }
+  .pal { color: #d9d2c8; } .pall { color: #fff1d2; } .mf { color: #6a6f86; } .wg { color: #b8802f; }
+  .sw  { color: #e0e8f0; text-shadow: 0 0 5px rgba(220,235,255,.6); }
+  .man { color: #ffb070; text-shadow: 0 0 6px rgba(255,160,90,.8); }
+  .tra { color: #ffcf9a; } .trb { color: #c08a62; } .trc { color: #7a5a48; }
+  .z   { color: #c4b4ff; text-shadow: 0 0 5px rgba(180,160,255,.7); }
+  .dv  { color: #4c577f; }
+  .tm  { color: #a3b0d2; }
+  .th  { color: #fff7e2; text-shadow: 0 0 9px rgba(255,190,110,.9); }
+</style>
+</head>
+<body>
+<div id="frame"><pre id="scene" aria-label="An animated ASCII world with a sunrise edge, clouds, an aurora, lights on its sleeping side, and a tiny man who falls from a palace windowsill off the edge of the world while the text below lights up sentence by sentence"></pre></div>
+
+<script>
+/* ============ EDIT YOUR TEXT HERE ============ */
+const TEXT = "The sunrise struck his marble palace. On the windowsill, as though reclining on a sword, he rested looking out to the world. If tired eyes marked the end of history, then it would be unreasonable not at least to suspect blessings to be a perversity. It was written that one side of the world should sleep so that the other rewards their labour with a dream. He fell over the windowsill.";
+
+/* ============ SETTINGS ============ */
+const COLS = 100, ROWS = 52;
+const TEXT_WIDTH = 56;     // characters per line of text
+const ROT_SPEED = 0.12;    // how fast the world turns (radians per second)
+const CYCLE = 22;          // seconds for one full telling of the story
+/* ============================================ */
+
+const scene = document.getElementById("scene");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Smooth colour ramps: land, ocean and sunrise-band tiers
+{
+  const lerp = (a, b, t) => a + (b - a) * t, hsl = (h, s, l) => `hsl(${h},${s}%,${l}%)`;
+  let css = "";
+  for (let i = 0; i < 8; i++) {
+    const f = i / 7;
+    css += `.L${i}{color:${hsl(lerp(150, 52, f), lerp(45, 78, f), lerp(15, 62, f))}}`;
+    css += `.O${i}{color:${hsl(lerp(230, 192, f), lerp(72, 88, f), lerp(17, 68, f))}}`;
+    css += `.R${i}{color:${hsl(lerp(335, 42, f), 95, lerp(46, 63, f))};text-shadow:0 0 7px ${hsl(lerp(335, 30, f), 100, 55)}}`;
+  }
+  const el = document.createElement("style"); el.textContent = css; document.head.appendChild(el);
+}
+
+// Words carry the number of the sentence they belong to, so sentences can light up in turn
+const words = []; let si = 0;
+TEXT.split(/\s+/).filter(Boolean).forEach(w => { words.push({ w, s: si }); if (/[.!?]["')\]]*$/.test(w)) si++; });
+const nSent = words.length ? words[words.length - 1].s + 1 : 1;
+const lines = []; { let cur = [], len = 0;
+  for (const o of words) {
+    if (cur.length && len + 1 + o.w.length > TEXT_WIDTH) { lines.push(cur); cur = []; len = 0; }
+    len += (cur.length ? 1 : 0) + o.w.length; cur.push(o);
+  }
+  if (cur.length) lines.push(cur);
+}
+const textTop = ROWS - 2 - lines.length;
+
+const cx = 50, cy = 26, rx = 26, ry = 13;      // the world
+const L = (() => { const v = [0.7, -0.45, 0.55], m = Math.hypot(...v); return v.map(a => a / m); })();
+
+const stars = []; let seed = 5;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+while (stars.length < 90) {
+  const x = Math.floor(rnd() * COLS), y = Math.floor(rnd() * ROWS);
+  if (y >= textTop - 3) continue;
+  stars.push({ x, y, p: rnd() * 6, k: stars.length % 3 });
+}
+
+const hash = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
+const esc = c => c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c;
+const isLand = (lat, lon) => Math.sin(lon * 2 + 1.3) * Math.cos(lat * 2.2) + Math.sin(lon * 3.7 - lat * 3 + .5) * .6 + Math.cos(lon * 1.3 + lat * 5) * .4 > .55;
+
+function draw(t) {
+  const ch = Array.from({ length: ROWS }, () => Array(COLS).fill(" "));
+  const cl = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  const put = (x, y, c, k) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < COLS && y >= 0 && y < ROWS) { ch[y][x] = c; cl[y][x] = k; } };
+  const sprite = (rows, x, y, k) => rows.forEach((r, j) => [...r].forEach((c, i) => { if (c !== " ") put(x + i, y + j, c, k); }));
+  const rot = t * ROT_SPEED;
+
+  // Stars, in three tints
+  for (const s of stars) put(s.x, s.y, ["*", "+", "."][Math.floor(t * 1.2 + s.p) % 3], "st" + s.k);
+
+  // A shooting star, now and then
+  const v = t % 13;
+  if (v < 1.4) { const k = v / 1.4; for (let i = 0; i < 7; i++) { const q = k - i * .03; if (q > 0) put(2 + q * 26, 4 + q * 9, i === 0 ? "*" : i < 3 ? "-" : ".", "ss"); } }
+
+  // Aurora curtains over the sleeping side
+  for (let x = 0; x < 33; x++) {
+    if (x * 7 % 3 === 0) continue;
+    const top = 8 + Math.sin(x * .2 + t * .4) * 2.5, len = 3 + 2 * Math.sin(x * .35 - t * .3);
+    for (let y = 0; y <= len; y++) put(x, top + y, y === 0 ? "." : "|", y < len * .4 ? "au0" : y < len * .75 ? "au1" : "au2");
+  }
+
+  // The moon, with a halo
+  for (let d = 0; d < 26; d++) { const a = d * .55; put(8.5 + Math.cos(a) * 7, 4.5 + Math.sin(a) * 3.6, ".", "moh"); }
+  sprite(["  .--.  ", " /  .'  ", "|  (    ", " \\  '.  ", "  '--'  "], 5, 2, "mo");
+
+  // The sun, its corona, and a shaft of light reaching toward the palace
+  for (let dy = -6; dy <= 6; dy++) for (let dx = -14; dx <= 14; dx++) {
+    const d = Math.hypot(dx / 2, dy);
+    if (d > 3.4 && d < 6.4 && (hash(dx + 90, dy + 3) + Math.floor(t * 2)) % 4 === 0) put(90 + dx, 3 + dy, ".", "halo");
+  }
+  for (let k = 0; k < 24; k++) if ((k + Math.floor(t * 4)) % 3 === 0) put(85 - k, 4 + k * .18, ".", "beam");
+  const a = Math.floor(t * 2) % 2;
+  sprite(a
+    ? [" .  :  . ", "  .-\"-.  ", "..( @ )..", "  '-\"-'  ", " '  :  ' "]
+    : [" \\  |  / ", "  .-\"-.  ", "--( @ )--", "  '-\"-'  ", " /  |  \\ "], 86, 1, "sun");
+
+  // The world: sunlit on one side, asleep on the other
+  for (let y = cy - ry - 3; y <= cy + ry + 3; y++) for (let x = cx - rx - 4; x <= cx + rx + 4; x++) {
+    const nx = (x - cx) / rx, ny = (y - cy) / ry, r2 = nx * nx + ny * ny;
+    if (r2 > 1) {                                                      // atmosphere
+      const lf = nx * .7 - ny * .45;
+      if (r2 < 1.16) {
+        if (lf > .1) put(x, y, r2 < 1.07 ? ":" : ".", "atl");
+        else if (lf > -.35 && hash(x, y) % 3 === 0) put(x, y, ".", "atd");
+      }
+      continue;
+    }
+    const nz = Math.sqrt(1 - r2), b = nx * L[0] + ny * L[1] + nz * L[2];
+    const lon0 = Math.atan2(nx, nz), lat = Math.asin(-ny);
+    const ice = Math.abs(lat) > 1.2, land = isLand(lat, lon0 - rot);
+    const lc = lon0 - rot * 1.5, cloud = Math.sin(lc * 4 + lat * 3) * Math.sin(lc * 2.2 - lat * 5 + 1) > .5;
+    if (b >= -0.06) {
+      const ti = Math.min(7, Math.floor(Math.max(0, (b - .28) / .72) * 8));
+      const band = b < .28, kb = "R" + Math.min(7, Math.floor((b + .06) / .34 * 8));
+      const wave = (x + y + Math.floor(t * 2)) % 3 === 0 ? "-" : "~";
+      if (ice) put(x, y, "*", band ? kb : "ice");
+      else if (cloud) put(x, y, b < .1 ? "=" : "%", band ? kb : ti > 4 ? "CL2" : "CL1");
+      else if (b < .08) put(x, y, "=", kb);
+      else if (land) put(x, y, band ? ";" : ",:;ox%#@"[ti], band ? kb : "L" + ti);
+      else put(x, y, wave, band ? kb : "O" + ti);
+    } else if (ice) put(x, y, "*", "nice");
+    else if (cloud && (x + y) % 2 === 0) put(x, y, ".", "ncl");
+    else if (land) {                                                   // night: lights that are dreams
+      const h = hash(x, y);
+      if (h % 6 === 0) put(x, y, Math.sin(t * 1.7 + h % 13) > -.4 ? "*" : ".", "cl");
+      else put(x, y, ":", "nl");
+    } else if ((x + y) % 2 === 0) put(x, y, ".", "no");
+  }
+
+  // Z's rising from the sleeping side
+  for (let k = 0; k < 4; k++) {
+    const p = (t * .08 + k / 4) % 1;
+    put(cx - 20 - p * 6 + Math.sin(p * 6), cy + 7 - p * 14, ["z", "Z", "z", "Z"][k], "z");
+  }
+
+  // The marble palace on the pole, struck by sunrise
+  const px = cx - 13, py = 1;
+  const pc = (x, y, c, k) => put(px + x, py + y, c, k || (x >= 13 ? "pall" : "pal"));
+  ["             ^             ", "           _/_\\_           ", "        ___/___\\___        ", "=".repeat(27)]
+    .forEach((r, j) => [...r].forEach((c, i) => { if (c !== " ") pc(i, j, c); }));
+  pc(13, 1, "*", "sun");
+  for (let j = 4; j <= 9; j++) for (const c of [1, 2, 24, 25]) pc(c, j, "|");
+  for (let j = 4; j <= 9; j++) for (let i = 3; i <= 23; i++) if ((i < 7 || i > 19) && (i + j) % 5 === 0) pc(i, j, ".", "mf");
+  for (const j of [6, 7]) { pc(4, j, "["); pc(5, j, ".", "wg"); pc(6, j, "]"); pc(20, j, "["); pc(21, j, ".", "wg"); pc(22, j, "]"); }
+  for (let i = 8; i <= 18; i++) pc(i, 4, "_");
+  for (let j = 5; j <= 8; j++) { pc(8, j, "|"); pc(18, j, "|"); for (let i = 9; i <= 17; i++) if ((i + j) % 2 === 0) pc(i, j, ".", "wg"); }   // warm window light
+  for (let i = 7; i <= 19; i++) pc(i, 9, "=");                              // THE WINDOWSILL
+  for (let i = 0; i <= 26; i++) pc(i, 10, "=");
+  for (let i = -2; i <= 28; i++) pc(i, 11, "=");
+  for (let x = cx - 15; x <= cx + 15; x++) {                                // foundation hugging the curve of the world
+    const lim = cy - ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+    for (let y = py + 12; y <= lim + 0.5; y++) put(x, y, y === py + 12 ? "=" : ":", x >= cx ? "pall" : "pal");
+  }
+
+  // The man, sitting on the windowsill, reclining against his sword
+  const u = t % CYCLE, mx = px + 10, my = py + 5;
+  sprite(["      *", "      |", "     -+-", "      |", "      V"], mx, my, "sw");
+  if (u < 7) sprite(["", "  o", " /|\\_", " / \\"], mx, my, "man");
+  else if (u < 8) sprite(["", "   o", "  /|\\", "  / \\"], mx, my, "man");
+  else if (u < 15) {
+    const p = (u - 8) / 7, th1 = 2.5;
+    const pos = q => {
+      q = Math.max(q, 0);
+      if (q < 0.2) { const k = q / 0.2; return [cx - 1 + k * 4 + Math.sin(k * 6) * .8, py + 7 + k * k * 7]; }   // over the sill and down
+      const k = (q - 0.2) / 0.8, th = 0.15 + (th1 - 0.15) * Math.pow(k, 1.2), R = 0.856 + 0.214 * Math.min(1, k * 2.2);
+      return [cx + rx * R * Math.sin(th), cy - ry * R * Math.cos(th)];                                         // then off the edge of the world
+    };
+    [[0.12, ".", "trc"], [0.08, ":", "trb"], [0.04, "*", "tra"]].forEach(([d, c, k]) => { if (p - d > 0) { const [x, y] = pos(p - d); put(x, y, c, k); } });
+    const [x, y] = pos(p);
+    if (p > .95) put(x, y, ".", "man"); else sprite([["\\o/", "-o-", "/o\\", "|o|"][Math.floor(u * 4) % 4]], x - 1, y, "man");
+  }
+
+  // The text: the sentence being "lived" glows; as he falls, the last one does
+  for (let i = -22; i <= 22; i += 2) put(cx + i, textTop - 2, i === 0 ? "*" : "-", "dv");
+  const hl = u < 7 ? Math.floor(u / 7 * (nSent - 1)) : u < 15 ? nSent - 1 : -1;
+  lines.forEach((line, i) => {
+    const len = line.reduce((n, o) => n + o.w.length, 0) + line.length - 1;
+    let pos = Math.floor((COLS - len) / 2);
+    line.forEach((o, wi) => {
+      if (wi > 0) pos++;
+      for (const c of o.w) put(pos++, textTop + i, c, o.s === hl ? "th" : "tm");
+    });
+  });
+
+  // Render with run-length spans
+  let html = "";
+  for (let y = 0; y < ROWS; y++) {
+    let run = "", cur = null;
+    for (let x = 0; x < COLS; x++) {
+      const k = cl[y][x] || "";
+      if (k !== cur) { if (run) html += cur ? `<span class="${cur}">${run}</span>` : run; run = ""; cur = k; }
+      run += esc(ch[y][x]);
+    }
+    html += (cur ? `<span class="${cur}">${run}</span>` : run) + "\n";
+  }
+  scene.innerHTML = html;
+}
+
+if (reduceMotion) draw(0);
+else {
+  const start = performance.now(); let last = 0;
+  (function loop(now) { if (now - last > 90) { draw((now - start) / 1000); last = now; } requestAnimationFrame(loop); })(start);
+}
+</script>
+</body>
+</html>
